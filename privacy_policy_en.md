@@ -1,6 +1,6 @@
 # Dripsight Privacy Policy
 
-Last updated: November 21, 2026
+Last updated: December 8, 2026
 Effective date: September 21, 2026
 
 ## 1. Scope
@@ -11,7 +11,7 @@ The App lets you log coffee brews, keep master data about your equipment, record
 
 ## 2. Core principles
 
-- The brew records, equipment master data and analysis results you enter, and the photos you add, are **stored only on your device**. They are not automatically sent to the Developer's servers, a Google Sheets spreadsheet or anywhere else.
+- The brew records, equipment master data and analysis results you enter, and the photos you add, are **stored only on your device**. They are not automatically sent to the Developer's servers, a Google Sheets spreadsheet or anywhere else. When you run an AI feature, information is sent within the scope described in Section 5.
 - App settings such as theme and language, and the brewing articles you write yourself, are also stored on your device.
 - Information leaves your device only when you **use the AI feature, sign in, purchase a subscription, use cloud backup (Pro plan), are shown an ad, or when usage and error reports are sent (you can turn this off in the settings; Sections 3 and 15)**.
 - **Cloud backup sends and stores the photos you added (images of beans, equipment and shops) as well as your brew records and master data** (Section 8).
@@ -45,7 +45,7 @@ The categories of information the App handles, and where each is stored, are as 
 | What triggers the transfer | What is sent | Where it goes |
 |---|---|---|
 | Creating, updating or deleting a brew record, master entry, analysis result or photo, and opening list, detail or analysis screens | (Nothing is sent. Everything is processed on the device.) | (Not applicable) |
-| Running the AI feature (reading bean details from a photo) | The photo you selected and the instruction text for the AI | Google's Gemini API, through the Developer's relay server (Google Cloud, Tokyo region) |
+| Running an AI feature (Section 5) | For each feature, the information set out in Section 5 (a photo, or part of your brew records and master data) and the instruction text | Google's Gemini API (together with Google Search for store lookups), through the Developer's relay server (Google Cloud, Tokyo region) |
 | Creating an anonymous account (when you perform one of the actions listed in Section 6), using the AI feature, and watching an ad to earn free uses | The anonymous account identifier, the app version, the originating IP address, and Google Play's verdict on the integrity of the app and device | The Developer's relay server; Google Play (Play Integrity) |
 | Signing in with Google (only for purchase and purchase restore) | Google account credentials (ID token) | Firebase Authentication (Google) |
 | Purchasing, renewing or cancelling the Pro plan | The purchase token and product ID | Google Play, through the Developer's relay server |
@@ -56,13 +56,21 @@ The categories of information the App handles, and where each is stored, are as 
 
 ## 5. Information sent when you use the AI feature
 
-The App's AI feature runs only when you tap "Read bean details from a photo" on the bean entry screen.
+The App's AI features run only when you perform one of the following actions. Each time, only the information that feature needs is sent.
 
-- **What is sent**: one photo you choose (resized so its longer edge is at most 1024 pixels before sending) and the instruction text used to read the bean details.
+| AI feature | Information sent |
+|---|---|
+| Read bean info from a photo | One photo you choose (resized so its longer edge is at most 1024 pixels before sending) and the instruction text |
+| Look up store information (Pro) | The store name and the information you have already entered about the store (location, contact details, opening hours, URLs and so on). The AI also uses Google Search results |
+| Look up equipment information (Pro) | The equipment type and name, and the information you have already entered about it (grind range, description, material, shape) |
+| Summarize method or bean tendencies (Pro) | The name of the brewing method or bean concerned, and the brew records that have a note (up to 120, newest first: date, rating, bean, grind setting, water temperature, amounts, time, taste, strength and note; each note is limited to 300 characters) |
+| Suggest coffees that match your taste (Pro) | Your taste type, the roast level and origin or product name from your highly rated records (up to 5), and candidate products bundled with the App |
+
+- **Information not sent**: your name, email address and location are not sent. A photo is sent only for "Read bean info from a photo", and only one. Please do not write information that identifies a person in your notes.
 - **How it is sent**: the App does not call Google's Gemini API directly. The call goes through a relay server operated by the Developer (Google Cloud Run, Tokyo region `asia-northeast1`), which then calls the Gemini API.
-- **How the photo is handled**: a photo sent for the AI feature is not stored on the relay server (this is a separate path from the photos included in cloud backup; see Section 8). The text the AI returns is **kept on the relay server for up to 24 hours** so that a retry after a dropped connection does not consume a second use, and is deleted automatically after that. Neither the instruction text nor the photo is written to server logs.
-- **Google's handling**: information sent to the Gemini API is handled according to Google's policies and terms.
-- Your brew records, scores, comments and master data are not included in the input to the AI feature.
+- **Handling on the relay server**: the photos, records and master data you send are not stored on the relay server. The text the AI returns is **kept on the relay server for up to 24 hours** so that a retry after a dropped connection does not consume a second use, and is deleted automatically after that. Neither the instruction text, the photo nor the AI response text is written to server logs.
+- **Google's handling**: information sent to the Gemini API (including Google Search for store lookups) is handled according to Google's policies and terms. The Developer uses the Gemini API as a paid service, so the content you send is not used to improve Google's models.
+- AI results are shown only as suggestions in input fields or on screen; your records and master data are not changed until you save them.
 
 If you never use the AI feature, nothing is sent through this path.
 
@@ -157,7 +165,7 @@ Camera and photo access is used only when you take or select a photo. Photos are
 - The following services are used to operate the App. They act as providers or processors handling information within the purposes set by the Developer.
   - Google Cloud (Cloud Run, Firestore, Cloud Storage, Cloud Logging): running the relay server, managing usage counters, storing cloud backups (records, master data and photos), recording operational logs
   - Firebase Authentication (Google): identifying accounts
-  - Google Gemini API: running the AI feature
+  - Google Gemini API (together with Google Search for store lookups): running the AI features
   - Google Play (billing, Play Integrity, real-time developer notifications): verifying purchases and checking app integrity
   - Google AdMob and UMP: delivering ads and managing consent
   - Sharing records with friends (Section 19): only if you join a circle, aggregated values are provided to the other users in the same circle (stored in Firestore managed by the Developer)

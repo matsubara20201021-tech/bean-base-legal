@@ -1,5 +1,5 @@
 theme: jekyll-theme-minimal
-title: BeanBase
+title: Dripsight
 defaults:
   - scope:
       path: ""
